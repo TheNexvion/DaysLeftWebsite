@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary Meta Tags -->
+  <title>Days Left — Simple Android Countdown App</title>
+  <meta name="title" content="Days Left — Simple Android Countdown App">
+  <meta name="description" content="Days Left is a simple offline Android countdown app for birthdays, anniversaries, deadlines, holidays, and other important dates.">
+  <meta name="keywords" content="Days Left, Android Countdown App, Offline Countdown, Event Tracker, Open Source Android App, Days Until, Date Countdown">
+  <meta name="author" content="TheNexvion">
+  <meta name="theme-color" content="#2D52C8">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thenexvion.github.io/DaysLeftWebsite/">
+  <meta property="og:title" content="Days Left — Simple Android Countdown App">
+  <meta property="og:description" content="A simple offline Android countdown app for birthdays, anniversaries, deadlines, holidays, and other important dates.">
+  <meta property="og:image" content="assets/icon.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary">
+  <meta property="twitter:title" content="Days Left — Simple Android Countdown App">
+  <meta property="twitter:description" content="A simple offline Android countdown app for birthdays, anniversaries, deadlines, holidays, and other important dates.">
+  <meta property="twitter:image" content="assets/icon.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+
+  <!-- Google Fonts Preconnect & Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
+    <div class="container nav-container">
+      <!-- Brand Logo & Name -->
+      <a href="index.html" class="brand" aria-label="Days Left Home">
+        <img src="assets/icon.png" alt="Days Left Logo" class="brand-icon" width="36" height="36">
+        <span>Days Left</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-menu" role="menubar">
+        <li role="none"><a href="#features" class="nav-link" role="menuitem">Features</a></li>
+        <li role="none"><a href="#screenshots" class="nav-link" role="menuitem">Screenshots</a></li>
+        <li role="none"><a href="#how-it-works" class="nav-link" role="menuitem">How It Works</a></li>
+        <li role="none"><a href="#installation" class="nav-link" role="menuitem">Installation</a></li>
+        <li role="none"><a href="privacy.html" class="nav-link" role="menuitem">Privacy</a></li>
+        <li role="none">
+          <a href="https://github.com/TheNexvion/DaysLeft" target="_blank" rel="noopener noreferrer" class="nav-link" role="menuitem" aria-label="GitHub Repository (opens in new tab)">
+            GitHub
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Desktop CTA Action -->
+      <div class="nav-actions">
+        <a href="https://github.com/TheNexvion/DaysLeft/releases/latest" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download APK
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display: none;" aria-hidden="true">
+          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Panel -->
+    <div class="mobile-drawer" id="mobile-menu" aria-label="Mobile Navigation">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#screenshots" class="nav-link">Screenshots</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#installation" class="nav-link">Installation</a>
+      <a href="privacy.html" class="nav-link">Privacy Policy</a>
+      <a href="https://github.com/TheNexvion/DaysLeft" target="_blank" rel="noopener noreferrer" class="nav-link">
+        GitHub
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </a>
+      <a href="https://github.com/TheNexvion/DaysLeft/releases/latest" class="btn btn-primary mobile-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download APK
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content Canvas -->
+  <main>
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      <div class="container">
+        <!-- Version & Meta Pill -->
+        <div class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>Latest version 1.0.0 • Android • Offline • Open Source</span>
+        </div>
+
+        <!-- Brand App Icon -->
+        <div>
+          <div class="hero-icon-wrap">
+            <div class="hero-icon-backdrop" aria-hidden="true"></div>
+            <img src="assets/icon.png" alt="Days Left Application Icon" class="hero-icon" width="140" height="140">
+          </div>
+        </div>
+
+        <!-- Headline & Tagline -->
+        <h1 class="hero-title">
+          Days Left
+          <span class="hero-tagline">Never miss an important date.</span>
+        </h1>
+
+        <!-- Hero Description -->
+        <p class="hero-desc">
+          A simple offline Android countdown app for birthdays, anniversaries, deadlines, holidays, and other important dates.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-actions">
+          <a href="https://github.com/TheNexvion/DaysLeft/releases/latest" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download APK
+          </a>
+          <a href="https://github.com/TheNexvion/DaysLeft" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            View Source Code
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+              <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+              <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+              <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+              <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+            <span>Works 100% Offline</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Absolute Privacy</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>No Ads or Tracking</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+            <span>Lightweight 2.10 MB</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Features Section (6 Cards) -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Features</span>
+          <h2 class="section-title">Focus on the Event, Not the App</h2>
+          <p class="section-desc">Everything you need to track time, without any of the clutter or privacy concerns.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Card 1 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">1. Simple Countdown</h3>
+            <p class="feature-desc">See exactly how many days remain until an important date.</p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.64 7c-.45-.34-4.93-3.67-11.64-3.67-2.6 0-5 .52-6.98 1.34l12.44 12.44c1.88-1.53 4.88-4.22 6.18-10.11zM1.27 3L0 4.27l2.84 2.84C1.72 7.74.88 8.44.82 8.49L12 22.39l4.52-5.6 4.21 4.21 1.27-1.27L1.27 3z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">2. Works Offline</h3>
+            <p class="feature-desc">Events are stored locally on your Android device.</p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">3. No Account</h3>
+            <p class="feature-desc">Open the app and start creating events immediately.</p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.44-.72c-.11-.03-.23-.04-.35-.04-.53 0-1.01.22-1.36.57l-.85.86L9.36 24.3c.35.35.83.56 1.36.56h8.77c.97 0 1.78-.7 1.94-1.66l1.01-6c.18-1.07-.46-2.07-1.6-2.33z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">4. Easy to Use</h3>
+            <p class="feature-desc">Add a name, choose a date, and you're done.</p>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">5. No Unnecessary Permissions</h3>
+            <p class="feature-desc">The app does not require unnecessary Android permissions.</p>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">6. Open Source</h3>
+            <p class="feature-desc">Inspect the complete source code on GitHub.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery Section -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Screenshots</span>
+          <h2 class="section-title">See Days Left in action.</h2>
+          <p class="section-desc">A simple countdown experience designed for everyday use.</p>
+        </div>
+
+        <div class="screenshots-grid">
+          <!-- Screenshot 1: Home -->
+          <figure class="screenshot-item">
+            <div class="screenshot-device">
+              <img src="assets/home.png" alt="Days Left Home Screen showing upcoming events" class="screenshot-img" loading="lazy" width="1080" height="2460">
+            </div>
+            <figcaption class="screenshot-caption">Home</figcaption>
+          </figure>
+
+          <!-- Screenshot 2: Add Event -->
+          <figure class="screenshot-item">
+            <div class="screenshot-device">
+              <img src="assets/add-event.png" alt="Days Left Add Event Screen with event name and date fields" class="screenshot-img" loading="lazy" width="1080" height="2460">
+            </div>
+            <figcaption class="screenshot-caption">Add Event</figcaption>
+          </figure>
+
+          <!-- Screenshot 3: Edit Event -->
+          <figure class="screenshot-item">
+            <div class="screenshot-device">
+              <img src="assets/edit-event.png" alt="Days Left Edit Event Screen with existing event details" class="screenshot-img" loading="lazy" width="1080" height="2460">
+            </div>
+            <figcaption class="screenshot-caption">Edit Event</figcaption>
+          </figure>
+
+          <!-- Screenshot 4: Details -->
+          <figure class="screenshot-item">
+            <div class="screenshot-device">
+              <img src="assets/details.png" alt="Days Left Event Details Screen with remaining days countdown hero" class="screenshot-img" loading="lazy" width="1080" height="2460">
+            </div>
+            <figcaption class="screenshot-caption">Event Details</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section (3 Steps) -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Workflow</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-desc">Three simple steps to keep track of every meaningful milestone.</p>
+        </div>
+
+        <div class="steps-wrapper">
+          <div class="steps-line" aria-hidden="true"></div>
+
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-number-wrap">01</div>
+            <h3 class="step-title">Create an event</h3>
+            <p class="step-desc">Add a birthday, deadline, anniversary, holiday, or any important date.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <div class="step-number-wrap">02</div>
+            <h3 class="step-title">Choose a date</h3>
+            <p class="step-desc">Select the date you want to count down to.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-number-wrap">03</div>
+            <h3 class="step-title">See the countdown</h3>
+            <p class="step-desc">Days Left automatically shows how much time remains.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Guide Section -->
+    <section class="section" id="installation">
+      <div class="container-narrow">
+        <div class="install-box">
+          <div class="install-header">
+            <div class="install-header-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="install-heading">How to install</h2>
+              <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Follow these straightforward steps to install the APK on your Android phone.</p>
+            </div>
+          </div>
+
+          <ol class="install-steps">
+            <li class="install-step-item">
+              <span class="step-bullet">1</span>
+              <h3 class="step-item-title">Download the APK</h3>
+              <p class="step-item-desc">Get the latest release APK directly from our GitHub Releases page.</p>
+            </li>
+            <li class="install-step-item">
+              <span class="step-bullet">2</span>
+              <h3 class="step-item-title">Open the downloaded APK</h3>
+              <p class="step-item-desc">Locate the downloaded <code>Days-Left-v1.0.0.apk</code> file in your device's Downloads folder and tap it.</p>
+            </li>
+            <li class="install-step-item">
+              <span class="step-bullet">3</span>
+              <h3 class="step-item-title">Allow installation if prompted</h3>
+              <p class="step-item-desc">If Android asks, allow installation from that source in your settings to proceed.</p>
+            </li>
+            <li class="install-step-item">
+              <span class="step-bullet">4</span>
+              <h3 class="step-item-title">Install Days Left</h3>
+              <p class="step-item-desc">Confirm the prompt and tap "Install". The lightweight package installs in seconds.</p>
+            </li>
+            <li class="install-step-item">
+              <span class="step-bullet">5</span>
+              <h3 class="step-item-title">Open the app & create your first event</h3>
+              <p class="step-item-desc">Launch Days Left immediately without any account creation or registration steps.</p>
+            </li>
+          </ol>
+
+          <div class="install-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <div>
+              <strong>Distribution Notice:</strong> Days Left is currently distributed directly as an APK. Google Play Store distribution is not part of this release.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source & Privacy Spotlight Cards -->
+    <section class="section section-alt" id="open-source">
+      <div class="container">
+        <div class="split-cards-grid">
+          <!-- Open Source Card -->
+          <article class="split-card">
+            <div>
+              <div class="split-card-header">
+                <div class="split-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                  </svg>
+                </div>
+                <h2 class="split-card-title">Built in the open.</h2>
+              </div>
+              <p class="split-card-text">
+                Days Left is an open-source Android application. Explore the source code, architecture, tests, and development history on GitHub.
+              </p>
+            </div>
+            <a href="https://github.com/TheNexvion/DaysLeft" target="_blank" rel="noopener noreferrer" class="split-card-btn" aria-label="View Days Left source code on GitHub (opens in new tab)">
+              <span>View Source Code</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Privacy Card -->
+          <article class="split-card">
+            <div>
+              <div class="split-card-header">
+                <div class="split-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                  </svg>
+                </div>
+                <h2 class="split-card-title">Privacy first.</h2>
+              </div>
+              <p class="split-card-text">
+                Days Left works offline and stores event information locally on the device. No account is required. Read the complete Privacy Policy.
+              </p>
+            </div>
+            <a href="privacy.html" class="split-card-btn" aria-label="Read Days Left Privacy Policy">
+              <span>Privacy Policy</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Footer Brand -->
+        <div class="footer-brand">
+          <div class="footer-brand-header">
+            <img src="assets/icon.png" alt="Days Left Icon" class="footer-logo" width="32" height="32">
+            <span class="footer-name">Days Left</span>
+          </div>
+          <p class="footer-desc">
+            Simple countdowns for important dates. Track upcoming events with peace of mind.
+          </p>
+        </div>
+
+        <!-- Downloads & Code Links -->
+        <div>
+          <h3 class="footer-col-title">Downloads & Code</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://github.com/TheNexvion/DaysLeft/releases/latest">Download APK</a>
+            </li>
+            <li>
+              <a href="https://github.com/TheNexvion/DaysLeft" target="_blank" rel="noopener noreferrer">
+                Android Repository
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/TheNexvion/DaysLeftWebsite" target="_blank" rel="noopener noreferrer">
+                Website Repository
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Resources & Legal Links -->
+        <div>
+          <h3 class="footer-col-title">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="https://github.com/TheNexvion/DaysLeft/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></li>
+            <li><a href="#installation">Installation Guide</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Line -->
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Days Left. All rights reserved.</span>
+        <span>Open-source Android countdown app.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
