@@ -8,7 +8,7 @@ ehthumbs.db
 Thumbs.db
 [Dd]esktop.ini
 
-# IDE & Editor Files
+# IDE, Editor & Agent Files
 .idea/
 .vscode/
 *.swp
@@ -16,18 +16,43 @@ Thumbs.db
 *~
 *.sublime-project
 *.sublime-workspace
+.agents/
 
-# Node & Package Managers (if any tooling is used locally)
+# Node & Package Managers
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+package-lock.json
 
-# Temporary & Build artifacts
+# Android & Build Artifacts (DO NOT HOST IN WEBSITE REPO)
+*.apk
+*.aab
+*.ap_
+*.dex
+.gradle/
+build/
+/build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Signing Keys & Secrets
+*.jks
+*.keystore
+*.properties
+*.env
+*.env.local
+*.env.*.local
+
+# Temporary, Preview & Log Files
 *.tmp
 *.temp
 *.bak
 *.log
 .cache/
 dist/
-build/
+preview_*.html
+test_*.html

@@ -2,6 +2,8 @@
 
 Official static website for the open-source Android application **[Days Left](https://github.com/TheNexvion/DaysLeft)**.
 
+---
+
 ## Overview
 
 **Days Left** is a clean, minimal, and offline-first Android countdown application designed to track birthdays, anniversaries, deadlines, holidays, and milestones with zero distractions and total privacy.
@@ -10,7 +12,7 @@ This website serves as the landing page, feature showcase, screenshot gallery, A
 
 - **Live Website**: [https://thenexvion.github.io/DaysLeftWebsite/](https://thenexvion.github.io/DaysLeftWebsite/)
 - **Android App Repository**: [https://github.com/TheNexvion/DaysLeft](https://github.com/TheNexvion/DaysLeft)
-- **Latest Release**: [https://github.com/TheNexvion/DaysLeft/releases/latest](https://github.com/TheNexvion/DaysLeft/releases/latest)
+- **Latest Release**: [https://github.com/TheNexvion/DaysLeft/releases/tag/v1.0.0](https://github.com/TheNexvion/DaysLeft/releases/tag/v1.0.0)
 
 ---
 
@@ -21,6 +23,7 @@ This website serves as the landing page, feature showcase, screenshot gallery, A
 - **Vanilla JavaScript**: Lightweight script for mobile navigation menu toggle, dynamic scroll styling, accessible keyboard dismissal, and active link tracking.
 - **Zero Frameworks / Build Steps**: No React, Vue, Tailwind CDN, or node bundlers needed. Loads instantly and runs directly in any browser.
 - **100% Relative Paths**: Compatible with GitHub Pages subdirectory hosting (e.g. `/DaysLeftWebsite/`).
+- **Source-Only Repository**: APK binaries are hosted exclusively under [GitHub Releases](https://github.com/TheNexvion/DaysLeft/releases) in the main Android repository.
 
 ---
 
@@ -29,17 +32,18 @@ This website serves as the landing page, feature showcase, screenshot gallery, A
 ```text
 DaysLeftWebsite/
 ├── assets/
-│   ├── icon.png         # Days Left calendar app icon
-│   ├── home.png         # Dashboard / Home screenshot
-│   ├── add-event.png    # Add event screen screenshot
-│   ├── edit-event.png   # Edit event screen screenshot
-│   └── details.png      # Event details screen screenshot
-├── index.html           # Main landing page
-├── privacy.html         # Official Privacy Policy
-├── style.css            # Vanilla CSS design system
-├── script.js            # Vanilla JavaScript interactions
-├── .gitignore           # Git ignore rules
-└── README.md            # Project documentation
+│   ├── icon.png            # Days Left calendar app icon
+│   ├── home.png            # Dashboard / Home screenshot
+│   ├── add-event.png       # Add event screen screenshot
+│   ├── event-details.png   # Event details screen screenshot
+│   ├── details.png         # Event details screenshot alias
+│   └── edit-event.png      # Edit event screen screenshot
+├── index.html              # Main landing page
+├── privacy.html            # Official Privacy Policy
+├── style.css               # Vanilla CSS design system
+├── script.js               # Vanilla JavaScript interactions
+├── .gitignore              # Git ignore rules
+└── README.md               # Project documentation
 ```
 
 ---
@@ -56,7 +60,7 @@ Because this is a pure static website, you can view it locally without any insta
    # Using Python 3
    python -m http.server 8000
 
-   # Using Node.js npx serve
+   # Using Node.js
    npx serve .
    ```
    Then visit `http://localhost:8000`.
